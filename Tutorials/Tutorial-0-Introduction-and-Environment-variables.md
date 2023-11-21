@@ -16,8 +16,8 @@ Setting environment variables is not necessary to run LIT-ALphaFold per se, but 
 The location of the folder containing LIT-AlphaFold, AlphaFold data, and the singularity image can vary between users and can be quite long to write down. Three environment variables containing the absolute path to scripts, the data, and the singularity image are created. All these instructions are executed by the script *export_env_variables.sh*
 
 ```console
-export LITAF=/projects/singularity/LIT-AlphaFold/lit-alphafold
-export AFDATA=/projects/singularity/LIT-AlphaFold/alphafold_data
+export LITAF=/your/local/path/to/lit-alphafold
+export AFDATA=/your/local/path/to/alphafold_data
 
 echo $LITAF
 echo $AFDATA
