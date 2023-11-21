@@ -9,15 +9,15 @@ The module is based on [AlphaPulldown](https://github.com/KosinskiLab/AlphaPulld
 The input files for the tutorial are in the folder [tutorials_material](https://github.com/LIT-CCM-lab/LIT-AlphaFold/tree/main/tutorials-material).
 
 We propose different tutorials on the main aspect of protein structure prediction covered by LIT-AlphaFold:
-1. [Tutorial 1: Input generation](Tutorials/Tutorial-1-Input-generation)
-1. [Tutorial 2: Input customization](Tutorials/Tutorial-2-Input-customization)
-1. [Tutorial 3: Monomer predictions](Tutorials/Tutorial-3-Monomer-predictions)
-1. [Tutorial 4: Multistate predictions](Tutorials/Tutorial-4-Multistate-predictions)
-1. [Tutorial 5: Multimer predictions](Tutorials/Tutorial-5-Multimer-predictions)
+1. [Tutorial 1: Input generation](Tutorial-1-Input-generation)
+1. [Tutorial 2: Input customization](Tutorial-2-Input-customization)
+1. [Tutorial 3: Monomer predictions](Tutorial-3-Monomer-predictions)
+1. [Tutorial 4: Multistate predictions](Tutorial-4-Multistate-predictions)
+1. [Tutorial 5: Multimer predictions](Tutorial-5-Multimer-predictions)
 
 Additional topics which are not required for calculations but could be of intereset:
-* [Tutorial 2.5: GPCRdb queries](Tutorials/Tutorial-2.5-GPCRdb)
-* [Tutorial 3.5: Advanced prediction parameters](Tutorials/Tutorial-3.5-Prediction-parameters)
+* [Tutorial 2.5: GPCRdb queries](Tutorial-2.5-GPCRdb)
+* [Tutorial 3.5: Advanced prediction parameters](Tutorial-3.5-Prediction-parameters)
 
 ## How to reference this work ?
 If you are using LIT-AF please cite:
