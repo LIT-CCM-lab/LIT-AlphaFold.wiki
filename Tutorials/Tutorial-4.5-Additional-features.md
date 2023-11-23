@@ -1,5 +1,3 @@
-# Tutorial 4.5: Additional features
-
 ## Introduction
 
 In this tutorial you will learn how to use LIT-AF to modify the monomer objects by:
