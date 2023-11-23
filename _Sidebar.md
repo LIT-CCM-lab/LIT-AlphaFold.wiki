@@ -1,4 +1,4 @@
-* [Introduction]
+* [Introduction](home)
 * Tutorials
   * [Tutorial 0: Introduction and Environment variables](Tutorial-0-Introduction-and-Environment-variables)
   * [Tutorial 1: Input generation](Tutorial-1-Input-generation)
