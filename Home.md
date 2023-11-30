@@ -6,7 +6,7 @@ The module is based on [AlphaPulldown](https://github.com/KosinskiLab/AlphaPulld
 
 ## Tutorials
 
-The input files for the tutorial are in the folder [tutorials_material](https://github.com/LIT-CCM-lab/LIT-AlphaFold/tree/main/tutorials-material).
+The input files for the tutorial are in the folder [tutorials_material](https://github.com/LIT-CCM-lab/LIT-AlphaFold/tree/main/tutorials_material).
 
 We propose different tutorials on the main aspect of protein structure prediction covered by LIT-AlphaFold:
 1. [Tutorial 1: Input generation](Tutorial-1-Input-generation)
