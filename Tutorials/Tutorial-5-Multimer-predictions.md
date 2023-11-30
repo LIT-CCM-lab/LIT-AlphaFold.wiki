@@ -7,6 +7,7 @@ LIT-AlphaFold was built on top of the architecture of [AlphaPulldown](https://gi
 * [All vs all](#all_vs_all)
 * [Custom](#custom)
 * [Homo-oligomer](#homo-oligomer)
+
 All of these methods are currently implemented in LIT-AlphaFold.
 Each prediction mode has its own specific use case and it should be selected based on the type of experiment you need to perform. The results from [Tutorial 1](Tutorial-1-Input-generation) will be used as inputs.
 
