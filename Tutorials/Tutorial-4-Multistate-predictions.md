@@ -9,6 +9,7 @@ Some of these proposed methods are implemented in LIT-AlphaFold:
 * [af2_conformations](#af2_conformations)
 * [AF2_GPCR_Kinase](#AF2_GPCR_Kinase)
 * [SPEACH_AF](#SPEACH_AF)
+* [AF_Cluster](#AF_Cluster)
 
 In this tutorial you will try to model different conformational states of CXCR4. To do so the results from [Tutorial 1](Tutorials/Tutorial-1-Input-generation) (CXCR4.pkl) and [Tutorial 2](Tutorials/Tutorial-2-Input-customization) (CXCR4_active_state.pkl, and CXCR4_inactive_state.pkl) will be used.
 
@@ -21,7 +22,7 @@ In LIT-AlphaFold the same outcome is obtained by using input monomer files conta
 The MSA information already covered by the templates is removed using the command *remove_msa_templates* in the input file or by setting the argument *remove_template_msa* to *True* in the *run_multimer_jobs.py* script.
 
 
-> **_NOTE:_** AlphaFold is formed by five different models, however only two of them use tempalte information for prediction. To save time LIT-AlphaFold allows to only use those two models realying on templates for calculation. To do so the argument *only_template* in *run_multimer_jobs.py* has to be set to *True*.
+> **_NOTE:_** AlphaFold is formed by five different models, however only two of them use tempalte information for prediction. To save time LIT-AlphaFold allows to only use the two models realying on templates for calculation. To do so the argument *only_template* in *run_multimer_jobs.py* has to be set to *True*.
 
 
 The same results is obtained using the two different methods:
@@ -60,7 +61,7 @@ python $LITAF/run_multimer_jobs.py --mode custom \
 --only_template=True \
 --remove_template_msa=True
 ```
-This method is more indicated if you want to predict multiple structures using the same method.
+This method is prefered if you want to predict multiple structures using the same method.
 
 > **_REFERENCE:_** HEO, Lim; FEIG, Michael. </br>
 Multi‐state modeling of G‐protein coupled receptors at experimental accuracy.</br>
@@ -117,14 +118,13 @@ Frontiers Molecular Biosciences, 2023, 10:1121962.</br>doi: [10.3389/fmolb.2023.
 
 ## SPEACH_AF
 
-> **_NOTE:_** This method has not been tested on CXCR4 and it is reported only as an example, the mutations should not influence the conformational state of the monomer.
+> **_NOTE:_** This method has not been tested and it is reported since its code is implemented in LIT-AlphaFold.
 
 SPEACH_AF relays on *in silico* mutations in the MSA to force AlphaFold to explore alternative conformations of the target protein. By mutating residue at the interfece of a contact surface between two different domains of the protein, it is possible to obtain a new relative conformation for the two domains.
 
 Acceptable mutations are the uppercase one letter code for aminoacids ACDEFGHIKLMNPQRSTVWY and the - indicating a spacer.
 
 LIT-AF allows to apply mutations to specific proteins in the input file using the keyword *mutate_msa*, or by passing to *run_multimer_jobs.py* a file containing the mutations using the argument *mutate_msa_file*, in this case all target proteins are mutated in those positions.
-
 
 * Monomer specific mutations
 The mutations are specified in the input file for each monomer
@@ -156,6 +156,22 @@ Calculations can then be run normally as in Tutorial 3.
 SPEACH_AF: Sampling protein ensembles and conformational heterogeneity with Alphafold2. </br>
 PLOS Computational Biology, 2022, 18.8: e1010483. </br>
 doi: [10.1371/journal.pcbi.1010483](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010483)
+
+## AF_Cluster
+
+> **_NOTE:_** This method has not been tested and it is reported since its code is partially implemented in LIT-AlphaFold.
+
+AF_Cluster relays on clustering of the MSA by sequence similarity to sample different conformational states of the target protein. Currently it has only been applied to metamorphic proteins.
+
+The MSA is clustered using density based clustering (DBSCAN), for more information about the clustering algorithm and the role of different parameters please refer to the [sklearn documentation](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html).
+
+To generate MonomericObjects with clustered MSA a jupyter notebook has been made available (LIT-AF_Cluster.ipynb) in this repository. The notebook has been developed for local use and requires to first generate a *.pkl* MonomericObject using *create_individual_features.py* for the target protein.
+The generated MonomericObject can be used for calculation with LIT-AlphaFold as explained in [Tutorial 3](Tutorials/Tutorial-3-Monomer-predictions)
+
+> **_REFERENCE:_** WAYMENT-STEELE, Hannah; et al. </br>
+Predicting multiple conformations via sequence clustering and AlphaFold2. </br>
+Nature, 2024, 625, 832–839. </br>
+doi: [10.1038/s41586-023-06832-9](https://www.nature.com/articles/s41586-023-06832-9)
 
 ## Conclusion
 In this tutorial you have learned how to run multistate monomer predictions using LIT-AF.

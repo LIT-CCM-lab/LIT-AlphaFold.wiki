@@ -22,6 +22,8 @@ Three different use cases are considered:
 3. [Input generation using the MMseqs2 webserver for MSA and a local database for templates](#case3)
 
 > **_NOTE:_** Generationg monomer files using local databases might require multiple hours, while using the MMseqs2 webserver requires few minutes. Take these time constrains into account while following these tutorials.
+
+
 > **_NOTE:_** While using the MMseqs2 webserver is considerably faster than local search, it is a public resource with a limited number of slots per day. In case you need to perform large calculations on multiple targets we ask you to use a local database, or to spread your requests over multiple days.
 
 ## Script parameters
