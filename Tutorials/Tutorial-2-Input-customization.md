@@ -53,12 +53,12 @@ Currently LIT-AlphaFold support filters based on [GPCRdb](https://gpcrdb.org/) a
 We will prepare two monomer files using only active state templates, and inactive state templates.
 The *.yaml* file searching for active state structure, called *active_state.yaml*, is written as:
 ```
-'database': 'GPCRdb'
+'database': 'GPCRdb_r'
 'state': ['Active']
 ```
 The *.yaml* file searching for inactive state structure, called *inactive_state.yaml*, is written as:
 ```
-'database': 'GPCRdb'
+'database': 'GPCRdb_r'
 'state': ['Active']
 ```
 

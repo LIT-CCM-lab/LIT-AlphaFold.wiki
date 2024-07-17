@@ -5,7 +5,7 @@ The filter file below contains all the implemented fields used for template filt
 The fields *excluded_pdb* and *subset_pdb* are generic and not limited just to GPCRdb queries.
 Certain fields accept only specific values, which are indicated in the example if possible.
 ```
-'database': 'GPCRdb'
+'database': 'GPCRdb_r'
 'excluded_pdb': [] # Common filed to all filter files
 'subset_pdb': []   # Common filed to all filter files
 
@@ -72,7 +72,7 @@ The fields are divided in three categories depending on the accepted datatype:
 
 In the case of CXCR4 we might be interested in removing all templates of CXCR4, and selecting as templates only human receptors, bound to an antagonist, with resolution less than 3.5 and pusblished before 2020-03-08. The filter file in this case will be:
 ```
-'database': 'GPCRdb'
+'database': 'GPCRdb_r'
 
 # list fields
 
