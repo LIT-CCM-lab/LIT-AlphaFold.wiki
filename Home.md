@@ -16,28 +16,28 @@ We propose different tutorials on the main aspect of protein structure predictio
 1. [Tutorial 5: Multimer predictions](Tutorial-5-Multimer-predictions)
 
 Additional topics which are not required for calculations but could be of intereset:
-* [Tutorial 2.5: GPCRdb queries](Tutorial-2.5-GPCRdb)
+* [Tutorial 2.5: Database queries](Tutorial-2.5-Database)
 * [Tutorial 3.5: Advanced prediction parameters](Tutorial-3.5-Prediction-parameters)
 
 ## How to reference this work ?
 If you are using LIT-AF please cite:
 - Urvas L, Chiesa L, Bret G, Jaquemard C, and Kellenberger E.  <br />
-  Benchmarking AlphaFold-generated structures of chemokine – chemokine receptor complexes. <br />
-  Manuscript under review
+  *Benchmarking AlphaFold-generated structures of chemokine – chemokine receptor complexes.* <br />
+  Journal of Chemical Information and Modeling (**2024**) doi: [10.1021/acs.jcim.3c01835](https://pubs.acs.org/doi/10.1021/acs.jcim.3c01835)
 - Mirdita M, Schütze K, Moriwaki Y, Heo L, Ovchinnikov S, and Steinegger M. <br />
   ColabFold: Making protein folding accessible to all. <br />
-  Nature Methods (2022) doi: [10.1038/s41592-022-01488-1](https://www.nature.com/articles/s41592-022-01488-1)
+  Nature Methods (**2022**) doi: [10.1038/s41592-022-01488-1](https://www.nature.com/articles/s41592-022-01488-1)
 - Yu D, Chojnowski G, Rosenthal M, and Kosinski J.  <br />
   AlphaPulldown—a python package for protein–protein interaction screens using AlphaFold-Multimer. <br />
-  Bioinformatics (2023) doi: [10.1093/bioinformatics/btac749](https://academic.oup.com/bioinformatics/article/39/1/btac749/6839971)
+  Bioinformatics (**2023**) doi: [10.1093/bioinformatics/btac749](https://academic.oup.com/bioinformatics/article/39/1/btac749/6839971)
 
 If you’re using **AlphaFold**, please also cite: <br />
 - Jumper et al. "Highly accurate protein structure prediction with AlphaFold." <br />
-  Nature (2021) doi: [10.1038/s41586-021-03819-2](https://doi.org/10.1038/s41586-021-03819-2)
+  Nature (**2021**) doi: [10.1038/s41586-021-03819-2](https://doi.org/10.1038/s41586-021-03819-2)
 
 If you’re using **AlphaFold-multimer**, please also cite: <br />
 - Evans et al. "Protein complex prediction with AlphaFold-Multimer." <br />
-  biorxiv (2021) doi: [10.1101/2021.10.04.463034v1](https://www.biorxiv.org/content/10.1101/2021.10.04.463034v1)
+  biorxiv (**2021**) doi: [10.1101/2021.10.04.463034v1](https://www.biorxiv.org/content/10.1101/2021.10.04.463034v1)
   
 If you are using **MMseqs2**, please also use the appropriate citation in: [MMseqs2](https://github.com/soedinglab/MMseqs2)
 

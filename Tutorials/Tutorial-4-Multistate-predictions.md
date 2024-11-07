@@ -13,6 +13,8 @@ Some of these proposed methods are implemented in LIT-AlphaFold:
 
 In this tutorial you will try to model different conformational states of CXCR4. To do so the results from [Tutorial 1](Tutorials/Tutorial-1-Input-generation) (CXCR4.pkl) and [Tutorial 2](Tutorials/Tutorial-2-Input-customization) (CXCR4_active_state.pkl, and CXCR4_inactive_state.pkl) will be used.
 
+**_NEW:_** Starting from LIT-AlphaFold 1.1.0 the script inputs and some of the input files have been changed to use [hydra](https://hydra.cc/docs/intro/) to handle configurations, and structured .in.yaml file have replaced the unstructured .in input files.
+
 ## AlphaFold-Multistate
 
 AlphaFold-Multistate generates structures in a specific conformational states in GPCRs by forcing AlphaFold to use only state specific templates and a modified MSA for predition. In the MSA all positions already covered by at least one template are replaced by a spacer (-) character. Removing the coevolutionary information in that postion forces AlphaFold to relay more on the templates structure information.
@@ -25,67 +27,61 @@ The MSA information already covered by the templates is removed using the comman
 > **_NOTE:_** AlphaFold is formed by five different models, however only two of them use tempalte information for prediction. To save time LIT-AlphaFold allows to only use the two models realying on templates for calculation. To do so the argument *only_template* in *run_multimer_jobs.py* has to be set to *True*.
 
 
-The same results is obtained using the two different methods:
-* By removing MSA information only from specific targets
+The same results is obtained using the three different methods:
+* By using the predefined configuration for AlphaFold-Multistate
 ```
-CXCR4_active_state remove_msa_templates
-CXCR4_inactive_state remove_msa_templates
+---
+- CXCR4_active_state
+---
+- CXCR4_inactive_state
 ```
 ```bash
-python $LITAF/run_multimer_jobs.py --mode custom \
---output_path test_structure \
---monomer_objects_dir ../tutorial_1_2/protein_features_mmseqs2 \
---input_file monomer_multistate.in \
---data_dir $AFDATA \
---only_template=True
+python $LITAF/run_multimer_jobs.py \
+run=af_multistate \
+output_path=test_structure \
+monomer_objects_dir=[../tutorial_1_2/protein_features_mmseqs2] \
+input_file=[monomer_annotated.in.yaml] \
+```
+* By removing MSA information only from specific targets
+```
+---
+- {protein_name: CXCR4_active_state,  remove_msa_templates: True}
+---
+- {protein_name: CXCR4_inactive_state,  remove_msa_templates: True}
 ```
 This approach is more flexible, allowing to evalaute multiple methods in a single input file.
 In the example below calculations are performed using AlphaFold-Multistate and by using inputs with state specific templates.
 ```
-CXCR4_active_state remove_msa_templates
-CXCR4_inactive_state remove_msa_templates
-CXCR4_active_state
-CXCR4_inactive_state
+---
+- {protein_name: CXCR4_active_state,  remove_msa_templates: True}
+---
+- {protein_name: CXCR4_inactive_state,  remove_msa_templates: True}
+---
+- CXCR4_active_state
+---
+- CXCR4_inactive_state
 ```
-* By applying the change to **ALL** the entries in the input file
-```
-CXCR4_active_state
-CXCR4_inactive_state
-```
-```bash
-python $LITAF/run_multimer_jobs.py --mode custom \
---output_path test_structure \
---monomer_objects_dir ../tutorial_1_2/protein_features_mmseqs2 \
---input_file monomer_annotated.in \
---data_dir $AFDATA \
---only_template=True \
---remove_template_msa=True
-```
-This method is prefered if you want to predict multiple structures using the same method.
 
 > **_REFERENCE:_** HEO, Lim; FEIG, Michael. </br>
 Multi‐state modeling of G‐protein coupled receptors at experimental accuracy.</br>
 Proteins: Structure, Function, and Bioinformatics, 2022, 90.11: 1873-1885.</br>doi: [10.1002/prot.26382](https://onlinelibrary.wiley.com/doi/full/10.1002/prot.26382)
 
-## af2_conformations
+## af_conformations
 af2_conformations aims at exploring a larger conformational space by subsampling the MSA at inference time. In this way each time calculations are run a different part of the MSA is used for prediction, leading to more diversity between the predicted structures. Both active and inactive state structures could be generated this way, however the method is not deterministic and it is not possible to specify the desired activation state beforehand.
 
 Based on the results from Del Alamo et al. the best results were obtained with a 8:16 or 16:32, MSA:extra_MSA sequences values.
 The input does not require objects with annotated templates as in *monomer_CXCR4.in*.
 
-By using af2_conformations it is recomended to run the calculations multiple time to increase the probability of obtaining the desired results. In the example calculations are repeated 5 times.
+By using af_conformations it is recomended to run the calculations multiple time to increase the probability of obtaining the desired results. In the example calculations are repeated 5 times.
 ```
-CXCR4
+- CXCR4
 ```
 ```bash
-python $LITAF/run_multimer_jobs.py --mode custom \
---output_path test_structure \
---monomer_objects_dir ../tutorial_1_2/protein_features_mmseqs2 \
---input_file monomer_CXCR4.in \
---data_dir $AFDATA \
---max_seq=8 \
---max_extra_seq=16 \
---num_predictions_per_model=5
+python $LITAF/run_multimer_jobs.py \
+run=af_conformations \
+output_path=test_structure \
+monomer_objects_dir=../tutorial_1_2/protein_features_mmseqs2 \
+input_file=[monomer_annotated.in.yaml] \
 ```
 > **_REFERENCE:_** DEL ALAMO, Diego; SALA, Davide; MCHAOURAB, Hassane S; MEILER, Jens </br>
 Sampling alternative conformational states of transporters and receptors with AlphaFold2 </br>
@@ -97,19 +93,18 @@ AF2_GPCRs_kinases combines elements from both AlphaFold-Multistate and af2_confo
 
 In this case the input is formed by monomers with annotated tempates as in *monomer_annotated.in*
 ```
-CXCR4_active_state
-CXCR4_inactive_state
+---
+- CXCR4_active_state
+---
+- CXCR4_inactive_state
 ```
 
 ```bash
-python $LITAF/run_multimer_jobs.py --mode custom \
---output_path test_structure \
---monomer_objects_dir ../tutorial_1_2/protein_features_mmseqs2 \
---input_file monomer_annotated.in \
---data_dir $AFDATA \
---only_template=True \
---max_seq=8 \
---max_extra_seq=16
+python $LITAF/run_multimer_jobs.py \
+run=af2_gpcr_kinase \
+output_path=test_structure \
+monomer_objects_dir=../tutorial_1_2/protein_features_mmseqs2 \
+input_file=monomer_annotated.in.yaml \
 ```
 
 > **_REFERENCE:_** SALA Davide; HILDEBRAND Peter W.; and MEILER Jens </br>
@@ -129,28 +124,11 @@ LIT-AF allows to apply mutations to specific proteins in the input file using th
 * Monomer specific mutations
 The mutations are specified in the input file for each monomer
 ```
-CXCR4 mutate_msa=1:A,250:-,300:D
+- {protein_name: CXCR4,  mutate_msa: {1:A,250:-,300:D}
 ```
 In this case the MSA will be mutated setting all residues in position 1 to alanine, 250 to the spacer character, and 300 to aspartic acid.
 Calculations can then be run normally as in Tutorial 3.
 
-* Global mutations
-A file describing the mutations is given to the script and mutations are performed on **ALL** monomers in the input file.
-The mutation file *mutations.yaml* is written as:
-```
-1: 'A'
-250: '-'
-300: 'D'
-```
-```bash
-python $LITAF/run_multimer_jobs.py --mode custom \
---output_path test_structure \
---monomer_objects_dir ../tutorial_1_2/protein_features_mmseqs2 \
---input_file monomer_simple.in \
---data_dir $AFDATA \
---mutate_msa_file mutations.yaml
-```
-Calculations can then be run normally as in Tutorial 3.
 
 > **_REFERENCE:_** STEIN, Richard A.; MCHAOURAB, Hassane S. </br>
 SPEACH_AF: Sampling protein ensembles and conformational heterogeneity with Alphafold2. </br>
